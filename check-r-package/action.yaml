@@ -93,6 +93,14 @@ runs:
           exit 1
         fi
 
+    - name: Output install log on failure
+      if: failure()
+      shell: bash
+      run: |
+        if grep -q "00install.out" *.Rcheck/00check.log 2>/dev/null; then
+          cat *.Rcheck/00install.out
+        fi
+
     - name: Upload check results on failure
       if: failure()
       uses: actions/upload-artifact@v7.0.1
